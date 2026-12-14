@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer locale={locale} settings={settings} messages={messages} />
+        <Footer locale={locale} settings={settings} sections={sections} messages={messages} />
       </body>
     </html>
   )

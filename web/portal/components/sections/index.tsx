@@ -79,11 +79,11 @@ const Hero: SectionView = ({ section, locale, messages }) => (
         {section.content && <p className="max-w-xl text-lg whitespace-pre-line text-white/90 sm:text-xl max-md:mx-auto">{section.content}</p>}
         <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row md:justify-start">
           <Link href={localePath(locale, '/contact')} className={heroPrimary}>
-            {messages.nav.contact}
+            {messages.sections.heroPrimary}
             <Arrow />
           </Link>
           <Link href={localePath(locale, '/about')} className={heroGhost}>
-            {messages.sections.readMore}
+            {messages.sections.heroSecondary}
           </Link>
         </div>
       </div>
@@ -127,9 +127,9 @@ const Services: SectionView = async ({ section, locale, messages, page }) => {
           {items.map((s, i) => (
             <li key={s.id} className={`${card} group flex flex-col`}>
               {s.image ? (
-                <Picture image={s.image} sizes="48px" className="mb-5 size-12 rounded-md object-cover shadow-soft" />
+                <Picture image={s.image} sizes="(min-width: 1024px) 14vw, (min-width: 640px) 20vw, 40vw" className="mx-auto mb-5 aspect-square w-2/5 rounded-md object-cover shadow-soft" />
               ) : (
-                <span aria-hidden="true" className="mb-5 flex size-12 items-center justify-center rounded-md bg-gradient-to-br from-brand-500 to-brand-700 text-lg font-bold text-white shadow-soft">
+                <span aria-hidden="true" className="mx-auto mb-5 flex aspect-square w-2/5 items-center justify-center rounded-md bg-gradient-to-br from-brand-500 to-brand-700 text-3xl font-bold text-white shadow-soft">
                   {String(i + 1).padStart(2, '0')}
                 </span>
               )}

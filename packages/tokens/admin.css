@@ -119,6 +119,13 @@
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
 
-  --text-sm: 0.8125rem;
-  --text-base: 0.875rem;
+  /* Type scale shifted three steps smaller than Tailwind's default. */
+  --text-xs: 0.5625rem;
+  --text-sm: 0.625rem;
+  --text-base: 0.6875rem;
+  --text-lg: 0.8125rem;
+  --text-xl: 0.9375rem;
+  --text-2xl: 1.0625rem;
+  --text-3xl: 1.25rem;
+  --text-4xl: 1.5rem;
 }

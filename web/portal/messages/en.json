@@ -5,7 +5,16 @@
     "skip": "Skip to content",
     "blog": "Blog",
     "contact": "Contact",
-    "explore": "Explore"
+    "explore": "Explore",
+    "labels": {
+      "about": "About",
+      "services": "Services",
+      "pricing": "Pricing",
+      "testimonials": "Reviews",
+      "gallery": "Gallery",
+      "faq": "FAQ",
+      "team": "Team"
+    }
   },
   "language": {
     "label": "Language"
@@ -14,6 +23,8 @@
     "contact": "Contact",
     "hours": "Opening hours",
     "follow": "Follow us",
+    "links": "Important links",
+    "services": "Services",
     "closed": "Closed",
     "rights": "All rights reserved.",
     "poweredBy": "Powered by {name}",
@@ -33,6 +44,8 @@
   "sections": {
     "empty": "Nothing here yet.",
     "readMore": "Learn more",
+    "heroPrimary": "Talk to our team about your project",
+    "heroSecondary": "See what we do and how we work",
     "contactIntro": "Get in touch",
     "call": "Call",
     "email": "Email",
