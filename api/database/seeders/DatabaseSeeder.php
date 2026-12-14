@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             TeamModuleSeeder::class,
             GalleryModuleSeeder::class,
             FaqsModuleSeeder::class,
+            NavItemsModuleSeeder::class,
             BlogModuleSeeder::class,
             ContactModuleSeeder::class,
             SettingsModuleSeeder::class,

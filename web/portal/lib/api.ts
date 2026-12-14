@@ -12,6 +12,7 @@ const TAGS: Record<string, string> = {
   settings: 'settings',
   sections: 'sections',
   faqs: 'faqs',
+  nav: 'nav_items',
   pricing: 'pricings',
   services: 'services',
   testimonials: 'testimonials',
@@ -110,6 +111,16 @@ export interface Pricing {
   is_featured: boolean
 }
 
+/** A menu link as the admin saved it (Content > Site menu). `target` is home, a section key, blog, contact or custom (then `url`). */
+export interface NavLink {
+  id: number
+  label: string
+  target: string
+  url: string | null
+  is_visible: boolean
+  show_in_footer: boolean
+}
+
 export interface Faq {
   id: number
   question: string
@@ -195,6 +206,15 @@ export async function getPricing(locale: string, serviceId?: number | string): P
   const query = serviceId === undefined ? '' : `?service_id=${encodeURIComponent(String(serviceId))}`
 
   return ((await apiFor(locale).request('GET', `/v1/public/pricing${query}`)) as Listing<Pricing>).data
+}
+
+/** The saved menu, or [] when there is none yet or the API is unreachable (the portal then builds the default menu). */
+export async function getNav(locale: string): Promise<NavLink[]> {
+  try {
+    return ((await apiFor(locale).request('GET', '/v1/public/nav')) as Listing<NavLink>).data
+  } catch {
+    return []
+  }
 }
 
 export async function getList<T>(locale: string, resource: 'services' | 'testimonials' | 'team' | 'gallery' | 'faqs'): Promise<T[]> {

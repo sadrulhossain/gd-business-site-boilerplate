@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\LogoutController;
 use App\Http\Controllers\Api\V1\MeController;
 use App\Http\Controllers\Api\V1\MeMenusController;
 use App\Http\Controllers\Api\V1\MenuController;
+use App\Http\Controllers\Api\V1\NavItemController;
 use App\Http\Controllers\Api\V1\PermissionController;
 use App\Http\Controllers\Api\V1\PostController;
 use App\Http\Controllers\Api\V1\PostImageController;
@@ -43,6 +44,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('public/settings', [SettingController::class, 'publicShow']);
         Route::get('public/sections', [SectionController::class, 'publicIndex']);
         Route::get('public/faqs', [FaqController::class, 'publicIndex']);
+        Route::get('public/nav', [NavItemController::class, 'publicIndex']);
         Route::get('public/pricing', [PricingController::class, 'publicIndex']);
         Route::get('public/services', [ServiceController::class, 'publicIndex']);
         Route::get('public/services/{service}', [ServiceController::class, 'publicShow']);
@@ -94,6 +96,7 @@ Route::prefix('v1')->group(function (): void {
 
         // Content lists (full CRUD)
         Route::apiResource('faqs', FaqController::class);
+        Route::apiResource('nav-items', NavItemController::class);
         Route::apiResource('pricing', PricingController::class);
 
         Route::apiResource('services', ServiceController::class);

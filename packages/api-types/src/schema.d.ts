@@ -495,6 +495,69 @@ export interface paths {
         patch: operations["menu.update"];
         trace?: never;
     };
+    "/v1/public/nav": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List menu items (public)
+         * @description Items shown in the header and/or the footer links, ordered by `sort_order`. No authentication.
+         */
+        get: operations["navItem.publicIndex"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nav-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List menu items
+         * @description All menu items ordered by `sort_order`, hidden ones included.
+         */
+        get: operations["nav-items.index"];
+        put?: never;
+        /** Create a menu item */
+        post: operations["nav-items.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/nav-items/{navItem}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Show a menu item */
+        get: operations["nav-items.show"];
+        /**
+         * Update a menu item
+         * @description Partial update of the label (both languages), target, link, order and where it shows.
+         */
+        put: operations["nav-items.update"];
+        post?: never;
+        /** Delete a menu item */
+        delete: operations["nav-items.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/permissions": {
         parameters: {
             query?: never;
@@ -837,7 +900,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_21"];
+        get: operations["v1.sectionPanel.show_22"];
         put?: never;
         post?: never;
         delete?: never;
@@ -847,7 +910,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_22"];
+        patch: operations["v1.sectionPanel.update_23"];
         trace?: never;
     };
     "/v1/hero/image": {
@@ -863,9 +926,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_23"];
+        post: operations["v1.sectionPanel.storeImage_24"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_24"];
+        delete: operations["v1.sectionPanel.destroyImage_25"];
         options?: never;
         head?: never;
         patch?: never;
@@ -882,7 +945,7 @@ export interface paths {
          * Show a section panel
          * @description Title and text (both languages) and image of the hero or about section.
          */
-        get: operations["v1.sectionPanel.show_25"];
+        get: operations["v1.sectionPanel.show_26"];
         put?: never;
         post?: never;
         delete?: never;
@@ -892,7 +955,7 @@ export interface paths {
          * Update a section panel
          * @description Partial update of the title and text (both languages).
          */
-        patch: operations["v1.sectionPanel.update_26"];
+        patch: operations["v1.sectionPanel.update_27"];
         trace?: never;
     };
     "/v1/about/image": {
@@ -908,9 +971,9 @@ export interface paths {
          * Upload the section image
          * @description Multipart field `image` (jpeg, png or webp). Replaces the current image.
          */
-        post: operations["v1.sectionPanel.storeImage_27"];
+        post: operations["v1.sectionPanel.storeImage_28"];
         /** Remove the section image */
-        delete: operations["v1.sectionPanel.destroyImage_28"];
+        delete: operations["v1.sectionPanel.destroyImage_29"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1384,6 +1447,19 @@ export interface components {
             permission_name: string | null;
             sort: number;
         };
+        /** NavItemResource */
+        NavItemResource: {
+            id: number;
+            label: string;
+            label_2nd: string | null;
+            target: string;
+            url: string | null;
+            sort_order: number;
+            is_visible: boolean;
+            show_in_footer: boolean;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
         /** PostResource */
         PostResource: {
             id: number;
@@ -1540,6 +1616,17 @@ export interface components {
             caption_2nd?: string | null;
             sort_order?: number;
             is_visible?: boolean;
+        };
+        /** StoreNavItemRequest */
+        StoreNavItemRequest: {
+            label: string;
+            label_2nd?: string | null;
+            /** @enum {string} */
+            target: "home" | "about" | "services" | "pricing" | "blog" | "testimonials" | "gallery" | "faq" | "team" | "contact" | "custom";
+            url?: string | null;
+            sort_order?: number;
+            is_visible?: boolean;
+            show_in_footer?: boolean;
         };
         /** StorePostImageRequest */
         StorePostImageRequest: {
@@ -1735,6 +1822,17 @@ export interface components {
         UpdateMenuRequest: {
             title?: string;
             icon?: string | null;
+        };
+        /** UpdateNavItemRequest */
+        UpdateNavItemRequest: {
+            label?: string;
+            label_2nd?: string | null;
+            /** @enum {string} */
+            target?: "home" | "about" | "services" | "pricing" | "blog" | "testimonials" | "gallery" | "faq" | "team" | "contact" | "custom";
+            url?: string | null;
+            sort_order?: number;
+            is_visible?: boolean;
+            show_in_footer?: boolean;
         };
         /** UpdatePostRequest */
         UpdatePostRequest: {
@@ -2928,6 +3026,166 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
+    "navItem.publicIndex": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `NavItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NavItemResource"][];
+                    };
+                };
+            };
+        };
+    };
+    "nav-items.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `NavItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NavItemResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "nav-items.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreNavItemRequest"];
+            };
+        };
+        responses: {
+            /** @description `NavItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NavItemResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "nav-items.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The nav item ID */
+                navItem: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `NavItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NavItemResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "nav-items.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The nav item ID */
+                navItem: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateNavItemRequest"];
+            };
+        };
+        responses: {
+            /** @description `NavItemResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["NavItemResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "nav-items.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The nav item ID */
+                navItem: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "v1.permission": {
         parameters: {
             query?: never;
@@ -3746,7 +4004,7 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
-    "v1.sectionPanel.show_21": {
+    "v1.sectionPanel.show_22": {
         parameters: {
             query?: never;
             header?: never;
@@ -3770,7 +4028,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.update_22": {
+    "v1.sectionPanel.update_23": {
         parameters: {
             query?: never;
             header?: never;
@@ -3799,7 +4057,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.storeImage_23": {
+    "v1.sectionPanel.storeImage_24": {
         parameters: {
             query?: never;
             header?: never;
@@ -3828,7 +4086,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.destroyImage_24": {
+    "v1.sectionPanel.destroyImage_25": {
         parameters: {
             query?: never;
             header?: never;
@@ -3852,7 +4110,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.show_25": {
+    "v1.sectionPanel.show_26": {
         parameters: {
             query?: never;
             header?: never;
@@ -3876,7 +4134,7 @@ export interface operations {
             403: components["responses"]["AuthorizationException"];
         };
     };
-    "v1.sectionPanel.update_26": {
+    "v1.sectionPanel.update_27": {
         parameters: {
             query?: never;
             header?: never;
@@ -3905,7 +4163,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.storeImage_27": {
+    "v1.sectionPanel.storeImage_28": {
         parameters: {
             query?: never;
             header?: never;
@@ -3934,7 +4192,7 @@ export interface operations {
             422: components["responses"]["ValidationException"];
         };
     };
-    "v1.sectionPanel.destroyImage_28": {
+    "v1.sectionPanel.destroyImage_29": {
         parameters: {
             query?: never;
             header?: never;

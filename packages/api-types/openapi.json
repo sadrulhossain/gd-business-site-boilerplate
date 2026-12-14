@@ -6,7 +6,7 @@
     },
     "servers": [
         {
-            "url": "http://api.gdsite.localhost:28080/api"
+            "url": "http://localhost:8000/api"
         }
     ],
     "paths": {
@@ -1816,6 +1816,265 @@
                 }
             }
         },
+        "/v1/public/nav": {
+            "get": {
+                "operationId": "navItem.publicIndex",
+                "description": "Items shown in the header and/or the footer links, ordered by `sort_order`. No authentication.",
+                "summary": "List menu items (public)",
+                "tags": [
+                    "NavItem"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `NavItemResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/NavItemResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/nav-items": {
+            "get": {
+                "operationId": "nav-items.index",
+                "description": "All menu items ordered by `sort_order`, hidden ones included.",
+                "summary": "List menu items",
+                "tags": [
+                    "NavItem"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `NavItemResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/NavItemResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "nav-items.store",
+                "summary": "Create a menu item",
+                "tags": [
+                    "NavItem"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreNavItemRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`NavItemResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/NavItemResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    }
+                }
+            }
+        },
+        "/v1/nav-items/{navItem}": {
+            "get": {
+                "operationId": "nav-items.show",
+                "summary": "Show a menu item",
+                "tags": [
+                    "NavItem"
+                ],
+                "parameters": [
+                    {
+                        "name": "navItem",
+                        "in": "path",
+                        "required": true,
+                        "description": "The nav item ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`NavItemResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/NavItemResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "nav-items.update",
+                "description": "Partial update of the label (both languages), target, link, order and where it shows.",
+                "summary": "Update a menu item",
+                "tags": [
+                    "NavItem"
+                ],
+                "parameters": [
+                    {
+                        "name": "navItem",
+                        "in": "path",
+                        "required": true,
+                        "description": "The nav item ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateNavItemRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`NavItemResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/NavItemResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "nav-items.destroy",
+                "summary": "Delete a menu item",
+                "tags": [
+                    "NavItem"
+                ],
+                "parameters": [
+                    {
+                        "name": "navItem",
+                        "in": "path",
+                        "required": true,
+                        "description": "The nav item ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/v1/permissions": {
             "get": {
                 "operationId": "v1.permission",
@@ -3461,7 +3720,7 @@
         },
         "/v1/hero": {
             "get": {
-                "operationId": "v1.sectionPanel.show_21",
+                "operationId": "v1.sectionPanel.show_22",
                 "description": "Title and text (both languages) and image of the hero or about section.",
                 "summary": "Show a section panel",
                 "tags": [
@@ -3495,7 +3754,7 @@
                 }
             },
             "patch": {
-                "operationId": "v1.sectionPanel.update_22",
+                "operationId": "v1.sectionPanel.update_23",
                 "description": "Partial update of the title and text (both languages).",
                 "summary": "Update a section panel",
                 "tags": [
@@ -3543,7 +3802,7 @@
         },
         "/v1/hero/image": {
             "post": {
-                "operationId": "v1.sectionPanel.storeImage_23",
+                "operationId": "v1.sectionPanel.storeImage_24",
                 "description": "Multipart field `image` (jpeg, png or webp). Replaces the current image.",
                 "summary": "Upload the section image",
                 "tags": [
@@ -3590,7 +3849,7 @@
                 }
             },
             "delete": {
-                "operationId": "v1.sectionPanel.destroyImage_24",
+                "operationId": "v1.sectionPanel.destroyImage_25",
                 "summary": "Remove the section image",
                 "tags": [
                     "SectionPanel"
@@ -3625,7 +3884,7 @@
         },
         "/v1/about": {
             "get": {
-                "operationId": "v1.sectionPanel.show_25",
+                "operationId": "v1.sectionPanel.show_26",
                 "description": "Title and text (both languages) and image of the hero or about section.",
                 "summary": "Show a section panel",
                 "tags": [
@@ -3659,7 +3918,7 @@
                 }
             },
             "patch": {
-                "operationId": "v1.sectionPanel.update_26",
+                "operationId": "v1.sectionPanel.update_27",
                 "description": "Partial update of the title and text (both languages).",
                 "summary": "Update a section panel",
                 "tags": [
@@ -3707,7 +3966,7 @@
         },
         "/v1/about/image": {
             "post": {
-                "operationId": "v1.sectionPanel.storeImage_27",
+                "operationId": "v1.sectionPanel.storeImage_28",
                 "description": "Multipart field `image` (jpeg, png or webp). Replaces the current image.",
                 "summary": "Upload the section image",
                 "tags": [
@@ -3754,7 +4013,7 @@
                 }
             },
             "delete": {
-                "operationId": "v1.sectionPanel.destroyImage_28",
+                "operationId": "v1.sectionPanel.destroyImage_29",
                 "summary": "Remove the section image",
                 "tags": [
                     "SectionPanel"
@@ -5827,6 +6086,60 @@
                 ],
                 "title": "MenuResource"
             },
+            "NavItemResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "label_2nd": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "target": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "sort_order": {
+                        "type": "integer"
+                    },
+                    "is_visible": {
+                        "type": "boolean"
+                    },
+                    "show_in_footer": {
+                        "type": "boolean"
+                    },
+                    "updated_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "id",
+                    "label",
+                    "label_2nd",
+                    "target",
+                    "url",
+                    "sort_order",
+                    "is_visible",
+                    "show_in_footer",
+                    "updated_at"
+                ],
+                "title": "NavItemResource"
+            },
             "PostResource": {
                 "type": "object",
                 "properties": {
@@ -6530,6 +6843,61 @@
                     }
                 },
                 "title": "StoreGalleryItemRequest"
+            },
+            "StoreNavItemRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "label_2nd": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 100
+                    },
+                    "target": {
+                        "type": "string",
+                        "enum": [
+                            "home",
+                            "about",
+                            "services",
+                            "pricing",
+                            "blog",
+                            "testimonials",
+                            "gallery",
+                            "faq",
+                            "team",
+                            "contact",
+                            "custom"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 255
+                    },
+                    "sort_order": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                    },
+                    "is_visible": {
+                        "type": "boolean"
+                    },
+                    "show_in_footer": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "label",
+                    "target"
+                ],
+                "title": "StoreNavItemRequest"
             },
             "StorePostImageRequest": {
                 "type": "object",
@@ -7258,6 +7626,57 @@
                     }
                 },
                 "title": "UpdateMenuRequest"
+            },
+            "UpdateNavItemRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "label_2nd": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 100
+                    },
+                    "target": {
+                        "type": "string",
+                        "enum": [
+                            "home",
+                            "about",
+                            "services",
+                            "pricing",
+                            "blog",
+                            "testimonials",
+                            "gallery",
+                            "faq",
+                            "team",
+                            "contact",
+                            "custom"
+                        ]
+                    },
+                    "url": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 255
+                    },
+                    "sort_order": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                    },
+                    "is_visible": {
+                        "type": "boolean"
+                    },
+                    "show_in_footer": {
+                        "type": "boolean"
+                    }
+                },
+                "title": "UpdateNavItemRequest"
             },
             "UpdatePostRequest": {
                 "type": "object",

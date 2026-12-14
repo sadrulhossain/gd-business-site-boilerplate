@@ -1,7 +1,7 @@
-import { getList, type Section, type Service, type Settings } from '../lib/api'
+import { getList, getNav, type Section, type Service, type Settings } from '../lib/api'
 import Link from 'next/link'
 import { localePath, type Messages } from '../lib/i18n'
-import { navItems } from '../lib/nav'
+import { siteNav } from '../lib/nav'
 import { SiteLogo } from './SiteLogo'
 import { SocialIcon } from './SocialIcon'
 
@@ -14,7 +14,7 @@ export async function Footer({ locale, settings, sections, messages }: { locale:
     settings.phone && { key: 'phone', href: `tel:${settings.phone.replace(/\s+/g, '')}`, text: settings.phone },
     settings.email && { key: 'email', href: `mailto:${settings.email}`, text: settings.email },
   ].filter((m): m is { key: string; href: string; text: string } => Boolean(m))
-  const pages = navItems(locale, sections, messages, { contact: true })
+  const { footer: pages } = siteNav(locale, sections, messages, await getNav(locale))
   const services = (await getList<Service>(locale, 'services').catch(() => [])).slice(0, 6)
   const heading = 'text-sm font-semibold tracking-widest text-accent-400 uppercase'
   const link = 'text-white/75 transition-colors hover:text-white'
@@ -63,11 +63,6 @@ export async function Footer({ locale, settings, sections, messages }: { locale:
         <nav aria-label={messages.footer.links} className="space-y-4">
           <h2 className={heading}>{messages.footer.links}</h2>
           <ul className="space-y-2">
-            <li>
-              <Link href={localePath(locale)} className={link}>
-                {messages.nav.home}
-              </Link>
-            </li>
             {pages.map((x) => (
               <li key={x.key}>
                 <Link href={x.href} className={link}>
